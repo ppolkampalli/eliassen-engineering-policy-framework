@@ -11,11 +11,11 @@ Look up any policy: `./scripts/policy-lookup.sh POL-X.Y`.
 3. **Testing & Quality** — Canon TDD + never weaken failing tests (POL-3.1), coverage floors (POL-3.2), AAA structure (POL-3.3), isolation (POL-3.4), no hollow tests (POL-3.5), mutation testing (POL-3.6)
 4. **Architecture** — domain-first layering, modular-monolith default (POL-4.1), SOLID (POL-4.2), no cycles (POL-4.3), sanctioned patterns (POL-4.4), ADRs (POL-4.5), resilience patterns (POL-4.6)
 5. **Security** — input validation (POL-5.1), parameterized queries (POL-5.2), no secrets in code (POL-5.3), established auth (POL-5.4), dependency hygiene (POL-5.5), encryption (POL-5.6)
-6. **Review & Documentation** — two approvals (POL-6.1), inviolable gates (POL-6.2), JSDoc (POL-6.3), abstraction + WHY comments (POL-6.4), docs with code (POL-6.5)
+6. **Review & Documentation** — two approvals (POL-6.1), inviolable gates (POL-6.2), JSDoc (POL-6.3), abstraction + WHY comments (POL-6.4), docs with code (POL-6.5), branch protection (POL-6.6)
 7. **AI Governance** — human accountability (POL-7.1), data protection (POL-7.2), audit trail (POL-7.3), identical standards (POL-7.4), escalate on uncertainty (POL-7.5), code-health metrics (POL-7.6)
 8. **Requirements & Domain** — acceptance criteria first (POL-8.1), cited business rules (POL-8.2), regulatory mapping (POL-8.3), scope discipline (POL-8.4)
 9. **Operations & Cost** — infrastructure as code (POL-9.1), reversible deploys (POL-9.2), cost review (POL-9.3), license compliance (POL-9.4), SLOs (POL-9.5), error budgets (POL-9.6), failure testing (POL-9.7)
-10. **Agentic Development** — spec-driven agent work (POL-10.1), verifiable completion (POL-10.2), sandboxing + permissions (POL-10.3), governed steering files (POL-10.4), fresh-context review (POL-10.5), defined workflows (POL-10.6)
+10. **Agentic Development** — spec-driven agent work (POL-10.1), verifiable completion (POL-10.2), sandboxing + permissions (POL-10.3), governed steering files (POL-10.4), fresh-context review (POL-10.5), defined workflows (POL-10.6), structural navigation over blind search (POL-10.7), no autonomous release/gate bypass (POL-10.8)
 11. **Data Engineering & Pipelines** — data contracts (POL-11.1), idempotency & replayability (POL-11.2), data quality gates (POL-11.3), lineage & observability (POL-11.4), sensitive data classification (POL-11.5), schema evolution (POL-11.6), retention & right-to-delete (POL-11.7), cost-aware pipeline design (POL-11.8)
 
 ## Hard Rules (non-negotiable)
@@ -26,7 +26,8 @@ Look up any policy: `./scripts/policy-lookup.sh POL-X.Y`.
 - **80% coverage floor** (100% utilities, 70% controllers) — never lower a threshold to pass a build (POL-3.2).
 - **Security basics** (Policy Domain 5): allowlist-validate all external input, parameterized queries only, no secrets in code or logs, established auth frameworks only.
 - **Tag AI commits** with `[Claude-assisted]` and fill the PR's AI Assistance section (POL-7.3).
-- **Agentic work** (Policy Domain 10): substantial work proceeds from a reviewed plan naming the bearing policies (POL-10.1); define a runnable check first and present evidence, not assertions (POL-10.2); your output is reviewed by a context that didn't produce it (POL-10.5).
+- **Agentic work** (Policy Domain 10): substantial work proceeds from a reviewed plan naming the bearing policies (POL-10.1); define a runnable check first and present evidence, not assertions (POL-10.2); your output is reviewed by a context that didn't produce it (POL-10.5); never merge, release, mutate production, or bypass/suppress a gate without the human's explicit instruction for that specific action (POL-10.8).
+- **Branch discipline** (POL-6.6): never force-push a protected branch or commit directly to the default branch without explicit human instruction.
 
 ## Roles
 

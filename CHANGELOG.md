@@ -19,6 +19,17 @@ ratified, not rewritten to match current vocabulary.
 
 ### Added
 
+- **Agent conduct and branch discipline** ([AMD-2026-014](policy-changes/records/AMD-2026-014-agent-conduct-and-branch-discipline.md)) —
+  three new policies surfaced by a gap analysis against a client onboarding
+  template: POL-10.7 (Agent Tooling: Structural Navigation Over Blind
+  Search), POL-10.8 (No Autonomous Release or Gate Bypass), and POL-6.6
+  (Branch Protection and Direct-Push Discipline). Also clarifies POL-6.2,
+  POL-3.2, and POL-5.5 (each bumped to v1.1): POL-6.2/3.2 distinguish a local
+  convenience hook from the CI merge gate (the merge gate's zero-override
+  guarantee is unchanged, only its scope is now explicit); POL-5.5 adds that
+  new dependencies are named explicitly in the PR description. Purely
+  additive/clarifying — no floor, threshold, or merge-gate guarantee was
+  weakened.
 - **Domain 11 — Data Engineering & Pipelines** ([AMD-2026-013](policy-changes/records/AMD-2026-013-data-engineering-domain.md)) —
   eight new policies (POL-11.1–POL-11.8) covering data contracts,
   idempotency/replayability, automated data-quality gates, lineage and

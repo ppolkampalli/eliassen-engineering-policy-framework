@@ -1,7 +1,7 @@
 # AGENTS.md — Engineering Policy Framework Project Rules
 
 This project is governed by the **Eliassen Group Engineering Policy Framework v2.0.0**
-(65 citable policies, 11 policy domains). Full registry: `docs/policy-framework/REGISTRY.md`
+(68 citable policies, 11 policy domains). Full registry: `docs/policy-framework/REGISTRY.md`
 (installed copy) or the `engineering-policy-framework` repository. Cite policies by ID in
 decisions: full DECISION/CITATION/RATIONALE blocks for significant calls, inline
 `(per [POL-X.Y vN])` for minor corrections.
@@ -51,6 +51,10 @@ Quality gates have no override path.
 - Work is reviewed by a context that didn't produce it (POL-10.5).
 - On ambiguous requirements, lasting architectural choices, or security
   questions: stop and ask (POL-7.5). Guessing is prohibited.
+- Never merge, release, mutate production, or bypass/suppress a quality gate
+  without the human's explicit instruction for that specific action
+  (POL-10.8). Prefer language-server navigation over blind grep for
+  symbol-level questions where available (POL-10.7).
 
 ## Security (Policy Domain 5 — Security role holds veto)
 
@@ -66,3 +70,6 @@ AI tools (POL-7.2).
 - `policy:` prefix is reserved for policy change enactments.
 - Two approvals including a domain expert; no self-approval (POL-6.1).
 - Docs update in the same PR as the change they describe (POL-6.5).
+- Never force-push a protected branch or commit directly to the default
+  branch without explicit human instruction (POL-6.6). New dependencies are
+  named explicitly in the PR description (POL-5.5).

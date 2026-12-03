@@ -234,18 +234,19 @@
       "title": "Coverage Floors",
       "policy_domain": 3,
       "status": "ACTIVE",
-      "version": "1.0",
+      "version": "1.1",
       "owner_roles": [
         "quality",
         "software-engineer"
       ],
       "enforcement": "automated",
-      "statement": "CI enforces coverage floors — 80% business logic, 100% utilities, 70% controllers — and they may not be lowered to make a build pass.",
+      "statement": "CI enforces coverage floors — 80% business logic, 100% utilities, 70% controllers — at the merge gate; they may not be lowered to make a build pass. The floor is a merge gate, not a commit gate: local commits may land below it while iterating.",
       "rationale_summary": "Low test coverage was a founding pain point: untested paths are where production incidents live.",
       "file": "policies/domain-3-testing-quality/POL-3.2.md",
       "policy_changes": [
         "AMD-2026-001",
-        "AMD-2026-012"
+        "AMD-2026-012",
+        "AMD-2026-014"
       ]
     },
     {
@@ -511,17 +512,18 @@
       "title": "Dependency Hygiene",
       "policy_domain": 5,
       "status": "ACTIVE",
-      "version": "1.0",
+      "version": "1.1",
       "owner_roles": [
         "security"
       ],
       "enforcement": "automated",
-      "statement": "Dependencies are scanned weekly and per-PR; criticals are patched within 24 hours, lockfiles are committed, and versions are pinned exactly.",
+      "statement": "Dependencies are scanned weekly and per-PR; criticals are patched within 24 hours, lockfiles are committed, versions are pinned exactly, and new dependencies are named explicitly in the PR description rather than left for the reviewer to find in a package.json diff.",
       "rationale_summary": "A modern Node.js application is mostly other people's code — typically hundreds of transitive packages, each a potential entry point.",
       "file": "policies/domain-5-security/POL-5.5.md",
       "policy_changes": [
         "AMD-2026-001",
-        "AMD-2026-012"
+        "AMD-2026-012",
+        "AMD-2026-014"
       ]
     },
     {
@@ -565,17 +567,18 @@
       "title": "Quality Gates Are Inviolable",
       "policy_domain": 6,
       "status": "ACTIVE",
-      "version": "1.0",
+      "version": "1.1",
       "owner_roles": [
         "quality"
       ],
       "enforcement": "automated",
-      "statement": "No change merges unless lint, type-check, tests, coverage, format, and security gates are all green; no override path exists for anyone.",
+      "statement": "No change merges unless every quality gate is green: lint, type-check, full test suite, coverage floors, format check, and security scan. There is no override path for the merge gate — not for administrators, not for hotfixes, not for deadlines. A local pre-commit/pre-push hook is a convenience copy of this gate, not the gate itself, and may be deliberately bypassed by a human for a single push without that constituting an override; an agent never makes that call unilaterally (POL-10.8).",
       "rationale_summary": "A gate with an override path is a suggestion, and every suggestion loses to a deadline eventually.",
       "file": "policies/domain-6-review-documentation/POL-6.2.md",
       "policy_changes": [
         "AMD-2026-001",
-        "AMD-2026-012"
+        "AMD-2026-012",
+        "AMD-2026-014"
       ]
     },
     {
@@ -1204,6 +1207,59 @@
       "file": "policies/domain-11-data-engineering/POL-11.8.md",
       "policy_changes": [
         "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-10.7",
+      "title": "Agent Tooling: Structural Navigation Over Blind Search",
+      "policy_domain": 10,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "software-engineer"
+      ],
+      "enforcement": "role",
+      "statement": "When a language server (LSP) is available for a file’s language, an agent uses it — go-to-definition, find-references, symbol search, and live diagnostics — in preference to blind text search for understanding or navigating code.",
+      "rationale_summary": "A grep match cannot distinguish a real reference from a comment, string, or shadowed name; an LSP-backed lookup answers the same question exactly once, correctly, because it understands binding rules instead of pattern-matching text.",
+      "file": "policies/domain-10-agentic-development/POL-10.7.md",
+      "policy_changes": [
+        "AMD-2026-014"
+      ]
+    },
+    {
+      "id": "POL-10.8",
+      "title": "No Autonomous Release or Gate Bypass",
+      "policy_domain": 10,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "software-engineer",
+        "devops"
+      ],
+      "enforcement": "role",
+      "statement": "An agent never merges a pull request, publishes a release, or modifies production infrastructure or live data on its own judgment, and never bypasses or suppresses a quality gate, without the human’s explicit instruction for that specific action.",
+      "rationale_summary": "Agentic velocity collapses the checkpoint that used to exist by default when every action took a human’s own hands; this closes the authority gap POL-10.2’s evidence requirement does not — green tests are not standing to decide a change ships.",
+      "file": "policies/domain-10-agentic-development/POL-10.8.md",
+      "policy_changes": [
+        "AMD-2026-014"
+      ]
+    },
+    {
+      "id": "POL-6.6",
+      "title": "Branch Protection and Direct-Push Discipline",
+      "policy_domain": 6,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "devops",
+        "quality"
+      ],
+      "enforcement": "automated",
+      "statement": "The default branch and any other protected branch reject force-pushes and direct pushes at the hosting platform; all changes land through a reviewed pull request, with exceptions only on a named human’s explicit instruction.",
+      "rationale_summary": "A reviewed-PR culture that relies on everyone remembering not to push straight to main survives exactly until someone is in a hurry; configuring the platform to reject it mechanically is POL-6.2’s same move applied to branch discipline.",
+      "file": "policies/domain-6-review-documentation/POL-6.6.md",
+      "policy_changes": [
+        "AMD-2026-014"
       ]
     }
   ]

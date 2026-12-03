@@ -1,6 +1,6 @@
 # Policy Registry
 
-**Engineering Policy Framework v2.0.0** · Ratified 2026-06-01 · 65 policies
+**Engineering Policy Framework v2.0.0** · Ratified 2026-06-01 · 68 policies
 
 Human-readable index of every policy. Machine-readable mirror: [registry.json](registry.json).
 Look up any policy from the command line: `./scripts/policy-lookup.sh POL-2.3`.
@@ -22,7 +22,7 @@ this registry and the policy files are kept in lockstep by the `policy-integrity
 | [POL-2.5](domain-2-code-standards/POL-2.5.md) | Import Ordering | 2 — Code Standards | ACTIVE | 1.0 | software-engineer, quality | automated |
 | [POL-2.6](domain-2-code-standards/POL-2.6.md) | Function Size and Responsibility | 2 — Code Standards | ACTIVE | 1.1 | software-engineer, quality | review |
 | [POL-3.1](domain-3-testing-quality/POL-3.1.md) | Test-First Development | 3 — Testing & Quality | ACTIVE | 1.1 | quality, software-engineer | role |
-| [POL-3.2](domain-3-testing-quality/POL-3.2.md) | Coverage Floors | 3 — Testing & Quality | ACTIVE | 1.0 | quality, software-engineer | automated |
+| [POL-3.2](domain-3-testing-quality/POL-3.2.md) | Coverage Floors | 3 — Testing & Quality | ACTIVE | 1.1 | quality, software-engineer | automated |
 | [POL-3.3](domain-3-testing-quality/POL-3.3.md) | Test Structure | 3 — Testing & Quality | ACTIVE | 1.0 | quality, software-engineer | review |
 | [POL-3.4](domain-3-testing-quality/POL-3.4.md) | Test Isolation | 3 — Testing & Quality | ACTIVE | 1.0 | quality, software-engineer | review |
 | [POL-3.5](domain-3-testing-quality/POL-3.5.md) | No Skipped or Hollow Tests | 3 — Testing & Quality | ACTIVE | 1.0 | quality, software-engineer | review |
@@ -37,13 +37,14 @@ this registry and the policy files are kept in lockstep by the `policy-integrity
 | [POL-5.2](domain-5-security/POL-5.2.md) | Parameterized Queries Only | 5 — Security | ACTIVE | 1.0 | security | review |
 | [POL-5.3](domain-5-security/POL-5.3.md) | Secrets Never in Code | 5 — Security | ACTIVE | 1.0 | security | automated |
 | [POL-5.4](domain-5-security/POL-5.4.md) | Established Auth Frameworks Only | 5 — Security | ACTIVE | 1.0 | security | review |
-| [POL-5.5](domain-5-security/POL-5.5.md) | Dependency Hygiene | 5 — Security | ACTIVE | 1.0 | security | automated |
+| [POL-5.5](domain-5-security/POL-5.5.md) | Dependency Hygiene | 5 — Security | ACTIVE | 1.1 | security | automated |
 | [POL-5.6](domain-5-security/POL-5.6.md) | Encryption Standards | 5 — Security | ACTIVE | 1.0 | security | review |
 | [POL-6.1](domain-6-review-documentation/POL-6.1.md) | Two-Approval Review | 6 — Review & Documentation | ACTIVE | 1.0 | quality | automated |
-| [POL-6.2](domain-6-review-documentation/POL-6.2.md) | Quality Gates Are Inviolable | 6 — Review & Documentation | ACTIVE | 1.0 | quality | automated |
+| [POL-6.2](domain-6-review-documentation/POL-6.2.md) | Quality Gates Are Inviolable | 6 — Review & Documentation | ACTIVE | 1.1 | quality | automated |
 | [POL-6.3](domain-6-review-documentation/POL-6.3.md) | Public API Documentation | 6 — Review & Documentation | ACTIVE | 1.0 | quality, architect | review |
 | [POL-6.4](domain-6-review-documentation/POL-6.4.md) | Comments Explain WHY | 6 — Review & Documentation | ACTIVE | 1.1 | quality, architect | review |
 | [POL-6.5](domain-6-review-documentation/POL-6.5.md) | Docs Travel With Code | 6 — Review & Documentation | ACTIVE | 1.0 | quality, architect | review |
+| [POL-6.6](domain-6-review-documentation/POL-6.6.md) | Branch Protection and Direct-Push Discipline | 6 — Review & Documentation | ACTIVE | 1.0 | devops, quality | automated |
 | [POL-7.1](domain-7-ai-governance/POL-7.1.md) | Human Accountability | 7 — AI Governance | ACTIVE | 1.0 | quality, security | review |
 | [POL-7.2](domain-7-ai-governance/POL-7.2.md) | IP and Data Protection | 7 — AI Governance | ACTIVE | 1.0 | security, quality | role |
 | [POL-7.3](domain-7-ai-governance/POL-7.3.md) | AI Audit Trail | 7 — AI Governance | ACTIVE | 1.0 | quality, devops | review |
@@ -67,6 +68,8 @@ this registry and the policy files are kept in lockstep by the `policy-integrity
 | [POL-10.4](domain-10-agentic-development/POL-10.4.md) | Steering Files Are Governed Artifacts | 10 — Agentic Development | ACTIVE | 1.0 | software-engineer, quality | review |
 | [POL-10.5](domain-10-agentic-development/POL-10.5.md) | Fresh-Context Review | 10 — Agentic Development | ACTIVE | 1.0 | quality | role |
 | [POL-10.6](domain-10-agentic-development/POL-10.6.md) | Defined Workflows | 10 — Agentic Development | ACTIVE | 1.0 | product-owner, quality | role |
+| [POL-10.7](domain-10-agentic-development/POL-10.7.md) | Agent Tooling: Structural Navigation Over Blind Search | 10 — Agentic Development | ACTIVE | 1.0 | software-engineer | role |
+| [POL-10.8](domain-10-agentic-development/POL-10.8.md) | No Autonomous Release or Gate Bypass | 10 — Agentic Development | ACTIVE | 1.0 | software-engineer, devops | role |
 | [POL-11.1](domain-11-data-engineering/POL-11.1.md) | Data Contracts | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer, industry-sme | review |
 | [POL-11.2](domain-11-data-engineering/POL-11.2.md) | Idempotency and Replayability | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer | automated |
 | [POL-11.3](domain-11-data-engineering/POL-11.3.md) | Data Quality Gates | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer, quality | automated |
