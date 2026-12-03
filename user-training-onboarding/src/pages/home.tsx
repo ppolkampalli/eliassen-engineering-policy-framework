@@ -40,7 +40,7 @@ export function HomePage(): JSX.Element {
         <h2>Skill Command Catalog</h2>
         <p className="catalog-intro">
           The policy framework installs as a Claude Code plugin that exposes{' '}
-          {skillCatalog.length} skills — 8 roles, 3 orchestration skills, and 6 enforcement
+          {skillCatalog.length} skills — 10 roles, 3 orchestration skills, and 6 enforcement
           skills. Install it with <code>/plugin install engineering-policy-framework</code> (see the{' '}
           <Link to="/start">setup steps</Link>), then invoke any skill two ways:
         </p>

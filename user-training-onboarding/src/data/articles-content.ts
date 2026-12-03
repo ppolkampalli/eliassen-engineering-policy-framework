@@ -45,8 +45,8 @@ Here is where most multi-agent experiments quietly fail. Each agent reasons from
 
 The policy framework is almost entirely composed of things that belong in that memory:
 
-- **The 57 policies**, as a registry — so any agent can answer "what does POL-5.2 actually require?" with the same quoted text, not a paraphrase from memory.
-- **The six workflow definitions** — so the orchestrator and every agent agree on the stages and gates.
+- **The 65 policies**, as a registry — so any agent can answer "what does POL-5.2 actually require?" with the same quoted text, not a paraphrase from memory.
+- **The eight workflow definitions** — so the orchestrator and every agent agree on the stages and gates.
 - **ADRs and design decisions** — so the Architect agent doesn't re-decide the database choice that was settled (with reasons) last sprint.
 - **A decision-and-citation log** — every role decision, with its policy citation and rationale, appended as it happens.
 - **The policy change history** — so "why is the rule like this?" has an answer, and a rejected idea isn't proposed again.

@@ -1,7 +1,7 @@
 # AGENTS.md — Engineering Policy Framework Project Rules
 
 This project is governed by the **Eliassen Group Engineering Policy Framework v2.0.0**
-(57 citable policies, 10 policy domains). Full registry: `docs/policy-framework/REGISTRY.md`
+(65 citable policies, 11 policy domains). Full registry: `docs/policy-framework/REGISTRY.md`
 (installed copy) or the `engineering-policy-framework` repository. Cite policies by ID in
 decisions: full DECISION/CITATION/RATIONALE blocks for significant calls, inline
 `(per [POL-X.Y vN])` for minor corrections.
@@ -41,8 +41,9 @@ Quality gates have no override path.
 
 - Nontrivial work follows a declared workflow from
   `docs/policy-framework/workflows/` — WF-FEATURE, WF-RESEARCH, WF-BUG, WF-SECBUG,
-  WF-REFACTOR, WF-POLICY-CHANGE (POL-10.6). Deviations on non-hard stages are
-  permitted but recorded; hard stages are never overridable.
+  WF-REFACTOR, WF-POLICY-CHANGE, WF-DATA-PIPELINE, WF-DATA-INCIDENT (POL-10.6).
+  Deviations on non-hard stages are permitted but recorded; hard stages are
+  never overridable.
 - Substantial work proceeds from a reviewed plan that names the bearing policies
   (POL-10.1).
 - Define a runnable check before implementing; present evidence, not assertions

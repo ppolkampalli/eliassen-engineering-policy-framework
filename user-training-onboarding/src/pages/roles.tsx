@@ -61,7 +61,7 @@ function RoleCard({ profile }: { profile: RoleProfile }): JSX.Element {
   );
 }
 
-/** Meet the Council: the eight roles, sold properly. */
+/** Meet the Council: the ten roles, sold properly. */
 export function RolesPage(): JSX.Element {
   return (
     <div className="roles-page">

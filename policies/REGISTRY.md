@@ -1,6 +1,6 @@
 # Policy Registry
 
-**Engineering Policy Framework v2.0.0** · Ratified 2026-06-01 · 57 policies
+**Engineering Policy Framework v2.0.0** · Ratified 2026-06-01 · 65 policies
 
 Human-readable index of every policy. Machine-readable mirror: [registry.json](registry.json).
 Look up any policy from the command line: `./scripts/policy-lookup.sh POL-2.3`.
@@ -67,3 +67,11 @@ this registry and the policy files are kept in lockstep by the `policy-integrity
 | [POL-10.4](domain-10-agentic-development/POL-10.4.md) | Steering Files Are Governed Artifacts | 10 — Agentic Development | ACTIVE | 1.0 | software-engineer, quality | review |
 | [POL-10.5](domain-10-agentic-development/POL-10.5.md) | Fresh-Context Review | 10 — Agentic Development | ACTIVE | 1.0 | quality | role |
 | [POL-10.6](domain-10-agentic-development/POL-10.6.md) | Defined Workflows | 10 — Agentic Development | ACTIVE | 1.0 | product-owner, quality | role |
+| [POL-11.1](domain-11-data-engineering/POL-11.1.md) | Data Contracts | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer, industry-sme | review |
+| [POL-11.2](domain-11-data-engineering/POL-11.2.md) | Idempotency and Replayability | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer | automated |
+| [POL-11.3](domain-11-data-engineering/POL-11.3.md) | Data Quality Gates | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer, quality | automated |
+| [POL-11.4](domain-11-data-engineering/POL-11.4.md) | Lineage and Observability | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer, devops | automated |
+| [POL-11.5](domain-11-data-engineering/POL-11.5.md) | Sensitive Data Classification | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | security, data-governance | review |
+| [POL-11.6](domain-11-data-engineering/POL-11.6.md) | Schema Evolution | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer, architect | review |
+| [POL-11.7](domain-11-data-engineering/POL-11.7.md) | Retention and Right-to-Delete | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-governance, security | review |
+| [POL-11.8](domain-11-data-engineering/POL-11.8.md) | Cost-Aware Pipeline Design | 11 — Data Engineering & Pipelines | ACTIVE | 1.0 | data-engineer, finops | review |

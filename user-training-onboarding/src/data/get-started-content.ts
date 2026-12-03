@@ -25,7 +25,7 @@ export const startSteps: StartStep[] = [
     id: 'install',
     title: 'Install the policy framework into your project',
     narrative:
-      'One command delivers the whole kit: lint/type/test configs, the pre-commit hook, CI workflows, the PR template, eight roles, every enforcement skill, both agent steering files, and the full policy registry for offline citation. No meetings about coding standards. Ever. (Want just the roles and skills to develop with — not the full stack? Install the Claude Code plugin instead, second command below. On Cursor instead of Claude Code? Same installer, add --ide cursor — see the Cursor lesson in the Greenfield module.) Already have the framework repo checked out next to this project? Skip the commands — hand your coding agent the prompt below instead.',
+      'One command delivers the whole kit: lint/type/test configs, the pre-commit hook, CI workflows, the PR template, ten roles, every enforcement skill, both agent steering files, and the full policy registry for offline citation. No meetings about coding standards. Ever. (Want just the roles and skills to develop with — not the full stack? Install the Claude Code plugin instead, second command below. On Cursor instead of Claude Code? Same installer, add --ide cursor — see the Cursor lesson in the Greenfield module.) Already have the framework repo checked out next to this project? Skip the commands — hand your coding agent the prompt below instead.',
     commands: [
       'git clone <engineering-policy-framework-repo>',
       './engineering-policy-framework/scripts/install.sh /path/to/your-project',
@@ -35,7 +35,7 @@ export const startSteps: StartStep[] = [
       '# — or, on Cursor —',
       './engineering-policy-framework/scripts/install.sh /path/to/your-project --ide cursor',
     ],
-    checkpoint: 'install.sh reports ~36 files installed; or the plugin shows 17 skills available.',
+    checkpoint: 'install.sh reports ~65 files installed; or the plugin shows 19 skills available.',
     agentPrompt:
       'The Engineering Policy Framework is checked out as a sibling of this project, at ' +
       '../engineering-policy-framework (same parent directory, not inside this repo). Before touching ' +

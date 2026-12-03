@@ -12,8 +12,8 @@ describe('marketing content — the stay-consistent guarantee (POL-10.6)', () =>
     expect(missing).toEqual([]);
   });
 
-  it('should cover all eight roles with non-empty pitches and invocations', () => {
-    expect(roleProfiles.length).toBe(8);
+  it('should cover all ten roles with non-empty pitches and invocations', () => {
+    expect(roleProfiles.length).toBe(10);
     for (const profile of roleProfiles) {
       expect(profile.pitch.length).toBeGreaterThan(50);
       expect(profile.invocation.length).toBeGreaterThan(10);
@@ -50,7 +50,7 @@ describe('marketing content — the stay-consistent guarantee (POL-10.6)', () =>
   });
 
   it('should give every journey five stages that travel from pain to win', () => {
-    expect(clientJourneys.length).toBe(7);
+    expect(clientJourneys.length).toBe(8);
     for (const journey of clientJourneys) {
       expect(journey.stages.length).toBe(5);
       expect(journey.stages[0]?.mood).toBe('pain');
@@ -60,11 +60,11 @@ describe('marketing content — the stay-consistent guarantee (POL-10.6)', () =>
     }
   });
 
-  it('should catalog all 17 installable skills grouped 8/3/6 with valid command slugs', () => {
-    expect(skillCatalog.length).toBe(17);
+  it('should catalog all 19 installable skills grouped 10/3/6 with valid command slugs', () => {
+    expect(skillCatalog.length).toBe(19);
     const byCategory = (category: string): number =>
       skillCatalog.filter((skill) => skill.category === category).length;
-    expect(byCategory('Role')).toBe(8);
+    expect(byCategory('Role')).toBe(10);
     expect(byCategory('Orchestration')).toBe(3);
     expect(byCategory('Enforcement')).toBe(6);
     for (const skill of skillCatalog) {
@@ -75,7 +75,7 @@ describe('marketing content — the stay-consistent guarantee (POL-10.6)', () =>
     }
   });
 
-  it('should give all 8 roles a role- command matching the flattened skill dirs', () => {
+  it('should give all 10 roles a role- command matching the flattened skill dirs', () => {
     const personaCommands = skillCatalog
       .filter((skill) => skill.category === 'Role')
       .map((skill) => skill.command);

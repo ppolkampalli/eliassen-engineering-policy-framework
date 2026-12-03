@@ -25,6 +25,8 @@ everything else here is meant to evolve at the speed of practice.
 | [WF-SECBUG](WF-SECBUG.md) | Security Bug | Security (triage) → Architect (approach) → Engineer (fix) → Quality (verify) → Security (close) |
 | [WF-REFACTOR](WF-REFACTOR.md) | Structural Refactor | Architect (ADR) → Quality (metrics baseline) → Engineer (behavior-preserving change) → Quality (verify + metrics delta) |
 | [WF-POLICY-CHANGE](WF-POLICY-CHANGE.md) | Policy Change | Policy Clerk (proposal) → Owner Roles (review) → Human (decision) → Policy Clerk (enactment) → Propagation |
+| [WF-DATA-PIPELINE](WF-DATA-PIPELINE.md) | New or Changed Data Pipeline | Data Engineer (contract) → Architect (design) → Quality (quality-definition) → Data Engineer (implement) → Quality (code review) → Security (security review) → DevOps (release readiness) |
+| [WF-DATA-INCIDENT](WF-DATA-INCIDENT.md) | Data Quality Incident | Data Engineer (triage → contain → root-cause → remediate) → Data Governance (consumer notification) → Quality (postmortem) |
 
 Machine-readable index: [registry.json](registry.json). New workflows start from
 [templates/workflow-template.md](../templates/workflow-template.md).

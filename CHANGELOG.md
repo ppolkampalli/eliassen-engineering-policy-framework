@@ -19,6 +19,17 @@ ratified, not rewritten to match current vocabulary.
 
 ### Added
 
+- **Domain 11 — Data Engineering & Pipelines** ([AMD-2026-013](policy-changes/records/AMD-2026-013-data-engineering-domain.md)) —
+  eight new policies (POL-11.1–POL-11.8) covering data contracts,
+  idempotency/replayability, automated data-quality gates, lineage and
+  observability, sensitive-data classification, schema evolution, retention
+  and right-to-delete, and cost-aware pipeline design. Adds two new roles
+  (`skills/role-data-engineer`, `skills/role-data-governance`) and two new
+  catalog workflows (`workflows/WF-DATA-PIPELINE.md`,
+  `workflows/WF-DATA-INCIDENT.md`). Purely additive — no existing policy's
+  text, version, or ownership changed. `user-training-onboarding/` updated in
+  the same pass with a new learning module, two role cards, two skill-catalog
+  entries, and one new client journey.
 - **Board visualization mods** (`mods/agent-board-kanban`, `mods/agent-board-adr`)
   — Claude Code panes (`/board`, `/board-adr`) showing governed-workflow
   Kanban progress and the ADR records, beside the chat instead of in a

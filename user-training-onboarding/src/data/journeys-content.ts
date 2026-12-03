@@ -435,4 +435,62 @@ export const clientJourneys: ClientJourney[] = [
     policyRefs: ['POL-1.3', 'POL-10.6', 'POL-1.5'],
     workflowRefs: ['WF-POLICY-CHANGE', 'WF-REFACTOR'],
   },
+  {
+    id: 'data-platform-build-out',
+    archetype: 'The Data Platform Build-Out',
+    headline: 'From tribal pipeline knowledge to a governed data platform',
+    profile:
+      'A data engineering team shipping pipelines fast — new sources, new dashboards, new ML features — with none of application engineering’s safety net. Nobody remembers which three dashboards read `orders_fact` until a rename breaks all of them. "Did we honor that deletion request?" has no confident answer. Every backfill is a held breath.',
+    before: [
+      'Schema changes break downstream dashboards with no warning',
+      'Backfills risk duplicating data — nobody’s sure which jobs are safe to rerun',
+      'A right-to-delete request means a Slack thread and a prayer',
+      '"What feeds this number?" is answered by whoever has been here longest',
+    ],
+    after: [
+      'Every published dataset has a contract its consumers agreed to',
+      'Pipelines are idempotent by construction — backfills are routine, not risky',
+      'Lineage answers "what feeds this" and "did the deletion complete" in one query',
+      'Bad data is caught by an automated gate before a dashboard ever shows it',
+    ],
+    stages: [
+      {
+        phase: 'Day 0',
+        title: 'Install Domain 11',
+        description:
+          'The same installer adds the data-specific layer: data contracts, idempotency, quality gates, lineage, classification, schema evolution, retention, and cost-aware design — eight policies, two new roles, two new workflows.',
+        mood: 'pain',
+      },
+      {
+        phase: 'Week 1',
+        title: 'Contracts and classification first',
+        description:
+          'Every existing published dataset gets a written contract and a field-by-field classification pass. The "wait, is that column PII?" question gets answered once, in writing, instead of every time someone asks.',
+        mood: 'shift',
+      },
+      {
+        phase: 'Weeks 2–4',
+        title: 'Idempotency retrofit',
+        description:
+          'High-risk pipelines (the ones everyone’s afraid to rerun) get a rerun-equivalence test and an upsert-by-key rewrite under WF-DATA-PIPELINE. Backfills stop being a held-breath event.',
+        mood: 'shift',
+      },
+      {
+        phase: 'Month 2',
+        title: 'Gates go live, lineage goes live',
+        description:
+          'Automated data-quality checks start blocking bad publishes; the lineage graph goes queryable. The first WF-DATA-INCIDENT run traces a bad number to its source in minutes instead of days.',
+        mood: 'win',
+      },
+      {
+        phase: 'Quarter 2',
+        title: 'Audit-ready, backfill-fearless',
+        description:
+          'A right-to-delete request is closed with evidence — every downstream copy confirmed, not assumed. New pipelines ship with contracts and gates from day one, not retrofitted after an incident.',
+        mood: 'win',
+      },
+    ],
+    policyRefs: ['POL-11.1', 'POL-11.2', 'POL-11.3', 'POL-11.4', 'POL-11.7'],
+    workflowRefs: ['WF-DATA-PIPELINE', 'WF-DATA-INCIDENT'],
+  },
 ];

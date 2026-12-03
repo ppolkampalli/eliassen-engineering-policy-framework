@@ -75,7 +75,7 @@ function ManifestoHero(): JSX.Element {
         This one protects engineers <em>from everything else.</em>
       </h1>
       <p className="manifesto-sub">
-        {getAllPolicies().length} citable policies. 8 roles with real authority. {getAllWorkflows().length}{' '}
+        {getAllPolicies().length} citable policies. 10 roles with real authority. {getAllWorkflows().length}{' '}
         declared workflows. One install command. Built for teams where humans and AI agents ship
         together — and built so the 2am pages, the deadline-vs-security standoffs, and the
         “why is it like this?” archaeology stop happening to you.

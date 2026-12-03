@@ -14,7 +14,7 @@
       ],
       "enforcement": "review",
       "statement": "Code is written for human readers first; any function must be understandable within 30 seconds, and comments explain WHY, never WHAT.",
-      "rationale_summary": "In a distributed team of 20\u201350 engineers, code is read tens of times for every time it is written.",
+      "rationale_summary": "In a distributed team of 20–50 engineers, code is read tens of times for every time it is written.",
       "file": "policies/domain-1-foundational-principles/POL-1.1.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -69,7 +69,7 @@
       ],
       "enforcement": "review",
       "statement": "System structure is the product of deliberate, recorded decisions; significant architectural choices require an ADR before merge.",
-      "rationale_summary": "Undocumented architecture is rediscovered at the worst possible time \u2014 by the next engineer, mid-incident, or during an audit.",
+      "rationale_summary": "Undocumented architecture is rediscovered at the worst possible time — by the next engineer, mid-incident, or during an audit.",
       "file": "policies/domain-1-foundational-principles/POL-1.4.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -125,7 +125,7 @@
       ],
       "enforcement": "automated",
       "statement": "All code is formatted by Prettier with the shared config (2-space, 100-char, single quotes, semicolons, ES5 trailing commas); formatting is never manual.",
-      "rationale_summary": "Every minute spent formatting \u2014 or arguing about formatting in review \u2014 is waste, and review bottlenecks were a founding pain point.",
+      "rationale_summary": "Every minute spent formatting — or arguing about formatting in review — is waste, and review bottlenecks were a founding pain point.",
       "file": "policies/domain-2-code-standards/POL-2.2.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -181,7 +181,7 @@
         "quality"
       ],
       "enforcement": "automated",
-      "statement": "Imports are grouped stdlib \u2192 third-party \u2192 local, alphabetized within groups, enforced by ESLint \u2014 never maintained by hand.",
+      "statement": "Imports are grouped stdlib → third-party → local, alphabetized within groups, enforced by ESLint — never maintained by hand.",
       "rationale_summary": "A file's imports are its dependency manifest.",
       "file": "policies/domain-2-code-standards/POL-2.5.md",
       "policy_changes": [
@@ -200,8 +200,8 @@
         "quality"
       ],
       "enforcement": "review",
-      "statement": "Functions do one thing with depth of abstraction as the goal; complexity \u22645 and ~40 lines are advisory review thresholds, fragmenting a coherent responsibility to satisfy a number is itself a violation, and meaningful literals are named constants.",
-      "rationale_summary": "Complexity, not length, is what defeats readers: a linear 35-line function can pass the 30-second test (POL-1.1) while a \"compliant\" web of six 8-line fragments fails it \u2014 over-decomposition produces shallow interfaces and entanglement, where understanding one method requires reading several (Ousterhout, Martin\u2013Ousterhout debate 2024\u201325).",
+      "statement": "Functions do one thing with depth of abstraction as the goal; complexity ≤5 and ~40 lines are advisory review thresholds, fragmenting a coherent responsibility to satisfy a number is itself a violation, and meaningful literals are named constants.",
+      "rationale_summary": "Complexity, not length, is what defeats readers: a linear 35-line function can pass the 30-second test (POL-1.1) while a \"compliant\" web of six 8-line fragments fails it — over-decomposition produces shallow interfaces and entanglement, where understanding one method requires reading several (Ousterhout, Martin–Ousterhout debate 2024–25).",
       "file": "policies/domain-2-code-standards/POL-2.6.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -220,8 +220,8 @@
         "software-engineer"
       ],
       "enforcement": "role",
-      "statement": "Tests are written before implementation per Canon TDD \u2014 test list, one failing test at a time, red-green-refactor \u2014 and no agent or engineer may delete, skip, or weaken a failing test to achieve green.",
-      "rationale_summary": "A test written after the implementation tends to assert what the code does, not what it should do \u2014 it inherits the implementation's bugs as expectations.",
+      "statement": "Tests are written before implementation per Canon TDD — test list, one failing test at a time, red-green-refactor — and no agent or engineer may delete, skip, or weaken a failing test to achieve green.",
+      "rationale_summary": "A test written after the implementation tends to assert what the code does, not what it should do — it inherits the implementation's bugs as expectations.",
       "file": "policies/domain-3-testing-quality/POL-3.1.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -240,7 +240,7 @@
         "software-engineer"
       ],
       "enforcement": "automated",
-      "statement": "CI enforces coverage floors \u2014 80% business logic, 100% utilities, 70% controllers \u2014 and they may not be lowered to make a build pass.",
+      "statement": "CI enforces coverage floors — 80% business logic, 100% utilities, 70% controllers — and they may not be lowered to make a build pass.",
       "rationale_summary": "Low test coverage was a founding pain point: untested paths are where production incidents live.",
       "file": "policies/domain-3-testing-quality/POL-3.2.md",
       "policy_changes": [
@@ -260,7 +260,7 @@
       ],
       "enforcement": "review",
       "statement": "Tests follow Arrange-Act-Assert with one action per test, named 'should <expectation> when <scenario>'.",
-      "rationale_summary": "Tests are the executable specification of the system \u2014 they are read most often at the worst time: when they fail, in CI, by someone who didn't write them.",
+      "rationale_summary": "Tests are the executable specification of the system — they are read most often at the worst time: when they fail, in CI, by someone who didn't write them.",
       "file": "policies/domain-3-testing-quality/POL-3.3.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -279,7 +279,7 @@
       ],
       "enforcement": "review",
       "statement": "Unit tests mock all external dependencies, complete in under one second, and never depend on another test's execution or ordering.",
-      "rationale_summary": "Tests that touch real dependencies are slow, flaky, and ambiguous: a failure might mean broken code, a down service, or a dirty database, and engineers learn to re-run instead of investigate \u2014 at which point the suite's signal is dead.",
+      "rationale_summary": "Tests that touch real dependencies are slow, flaky, and ambiguous: a failure might mean broken code, a down service, or a dirty database, and engineers learn to re-run instead of investigate — at which point the suite's signal is dead.",
       "file": "policies/domain-3-testing-quality/POL-3.4.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -334,7 +334,7 @@
         "architect"
       ],
       "enforcement": "review",
-      "statement": "Applications are organized by business domain first with the four layers inside each domain, dependencies pointing downward, cross-domain access through public interfaces only, and a modular-monolith default \u2014 service extraction requires an ADR meeting a documented criterion.",
+      "statement": "Applications are organized by business domain first with the four layers inside each domain, dependencies pointing downward, cross-domain access through public interfaces only, and a modular-monolith default — service extraction requires an ADR meeting a documented criterion.",
       "rationale_summary": "Layering is what keeps change local.",
       "file": "policies/domain-4-architecture/POL-4.1.md",
       "policy_changes": [
@@ -353,7 +353,7 @@
         "architect"
       ],
       "enforcement": "review",
-      "statement": "All modules comply with SOLID, verified by the one-line tests \u2014 one reason to change, open to extension, substitutable subtypes, lean interfaces, depend on abstractions.",
+      "statement": "All modules comply with SOLID, verified by the one-line tests — one reason to change, open to extension, substitutable subtypes, lean interfaces, depend on abstractions.",
       "rationale_summary": "SOLID is the difference between a system that absorbs change and one that shatters under it.",
       "file": "policies/domain-4-architecture/POL-4.2.md",
       "policy_changes": [
@@ -372,7 +372,7 @@
       ],
       "enforcement": "automated",
       "statement": "Circular dependencies are prohibited at any distance; import/no-cycle is a build error, and shared concepts are extracted into a module beneath both.",
-      "rationale_summary": "A cycle means neither module can be understood, tested, loaded, or replaced without the other \u2014 they are one module wearing two names, and every module in the cycle inherits the union of all their reasons to change.",
+      "rationale_summary": "A cycle means neither module can be understood, tested, loaded, or replaced without the other — they are one module wearing two names, and every module in the cycle inherits the union of all their reasons to change.",
       "file": "policies/domain-4-architecture/POL-4.3.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -408,7 +408,7 @@
       ],
       "enforcement": "review",
       "statement": "Significant structural decisions are recorded as an ADR in docs/adr/ before the implementing change merges.",
-      "rationale_summary": "The most expensive question in a legacy system is \"can we change this?\" \u2014 and it's expensive precisely because nobody recorded why it is the way it is.",
+      "rationale_summary": "The most expensive question in a legacy system is \"can we change this?\" — and it's expensive precisely because nobody recorded why it is the way it is.",
       "file": "policies/domain-4-architecture/POL-4.5.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -427,7 +427,7 @@
       ],
       "enforcement": "review",
       "statement": "Every network-boundary call has explicit timeouts, bounded exponential-backoff-with-jitter retries, idempotency keys on retryable mutations, and circuit breakers with a defined degraded mode.",
-      "rationale_summary": "Distributed failure is a certainty, not an edge case \u2014 AWS's Well-Architected reliability pillar codifies designing for recovery as first-class practice.",
+      "rationale_summary": "Distributed failure is a certainty, not an edge case — AWS's Well-Architected reliability pillar codifies designing for recovery as first-class practice.",
       "file": "policies/domain-4-architecture/POL-4.6.md",
       "policy_changes": [
         "AMD-2026-008",
@@ -445,7 +445,7 @@
       ],
       "enforcement": "review",
       "statement": "All external data is validated at the boundary with allowlist validation before use; failing data is rejected, never sanitized into acceptability.",
-      "rationale_summary": "Nearly every injection class \u2014 SQL, XSS, command, path traversal, deserialization \u2014 begins as unvalidated external data reaching code that trusts it.",
+      "rationale_summary": "Nearly every injection class — SQL, XSS, command, path traversal, deserialization — begins as unvalidated external data reaching code that trusts it.",
       "file": "policies/domain-5-security/POL-5.1.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -480,7 +480,7 @@
         "security"
       ],
       "enforcement": "automated",
-      "statement": "Secrets never appear in code, committed config, images, or logs \u2014 runtime env/secret manager only; a committed secret is rotated, not removed.",
+      "statement": "Secrets never appear in code, committed config, images, or logs — runtime env/secret manager only; a committed secret is rotated, not removed.",
       "rationale_summary": "Version control never forgets: a secret committed once survives in history through every clone, fork, and backup, beyond the reach of any later deletion.",
       "file": "policies/domain-5-security/POL-5.3.md",
       "policy_changes": [
@@ -499,7 +499,7 @@
       ],
       "enforcement": "review",
       "statement": "Auth uses established frameworks (OAuth2/OIDC, vetted JWT, SAML) exclusively; custom cryptography, session, or token schemes are categorically prohibited.",
-      "rationale_summary": "Cryptographic and auth code fails silently: it works perfectly in every demo and falls only to an adversary \u2014 timing side channels, padding oracles, token confusion, session fixation \u2014 failure modes that don't appear in tests (so POL-3.2 coverage cannot save you) and that took the field decades to discover.",
+      "rationale_summary": "Cryptographic and auth code fails silently: it works perfectly in every demo and falls only to an adversary — timing side channels, padding oracles, token confusion, session fixation — failure modes that don't appear in tests (so POL-3.2 coverage cannot save you) and that took the field decades to discover.",
       "file": "policies/domain-5-security/POL-5.4.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -517,7 +517,7 @@
       ],
       "enforcement": "automated",
       "statement": "Dependencies are scanned weekly and per-PR; criticals are patched within 24 hours, lockfiles are committed, and versions are pinned exactly.",
-      "rationale_summary": "A modern Node.js application is mostly other people's code \u2014 typically hundreds of transitive packages, each a potential entry point.",
+      "rationale_summary": "A modern Node.js application is mostly other people's code — typically hundreds of transitive packages, each a potential entry point.",
       "file": "policies/domain-5-security/POL-5.5.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -535,7 +535,7 @@
       ],
       "enforcement": "review",
       "statement": "Data in transit uses TLS 1.2+ everywhere including internal traffic; sensitive data at rest is encrypted to current standards with managed keys.",
-      "rationale_summary": "Plaintext transport makes every network segment a wiretap point; \"internal\" networks stop being a defense the moment any single host, container, or VPC peering is compromised \u2014 which is why zero-trust practice encrypts everywhere, not just at the edge.",
+      "rationale_summary": "Plaintext transport makes every network segment a wiretap point; \"internal\" networks stop being a defense the moment any single host, container, or VPC peering is compromised — which is why zero-trust practice encrypts everywhere, not just at the edge.",
       "file": "policies/domain-5-security/POL-5.6.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -553,7 +553,7 @@
       ],
       "enforcement": "automated",
       "statement": "Every merge requires two approvals including one domain expert; authors never approve their own changes.",
-      "rationale_summary": "A single reviewer under deadline pressure converges on rubber-stamping; two reviewers with one required domain expert keep the review honest and catch the class of defects only context can see \u2014 a correct-looking change that violates a domain invariant.",
+      "rationale_summary": "A single reviewer under deadline pressure converges on rubber-stamping; two reviewers with one required domain expert keep the review honest and catch the class of defects only context can see — a correct-looking change that violates a domain invariant.",
       "file": "policies/domain-6-review-documentation/POL-6.1.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -590,7 +590,7 @@
       ],
       "enforcement": "review",
       "statement": "Every public function carries JSDoc with description, @param, @returns, @throws, and an @example for non-trivial surfaces.",
-      "rationale_summary": "A public function's signature says what types it takes; only its documentation says what it *means* \u2014 units, invariants, side effects, failure modes.",
+      "rationale_summary": "A public function's signature says what types it takes; only its documentation says what it *means* — units, invariants, side effects, failure modes.",
       "file": "policies/domain-6-review-documentation/POL-6.3.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -609,7 +609,7 @@
       ],
       "enforcement": "review",
       "statement": "Interface comments are part of the abstraction and WHY comments capture what code cannot express; a missing comment costs more than an imperfect one, while comments restating the implementation remain prohibited.",
-      "rationale_summary": "Code states WHAT perfectly and WHY not at all \u2014 intent, constraint, and context exist only in the author's head unless written down, and they are precisely what the next maintainer (or AI agent) needs before safely changing anything.",
+      "rationale_summary": "Code states WHAT perfectly and WHY not at all — intent, constraint, and context exist only in the author's head unless written down, and they are precisely what the next maintainer (or AI agent) needs before safely changing anything.",
       "file": "policies/domain-6-review-documentation/POL-6.4.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -629,7 +629,7 @@
       ],
       "enforcement": "review",
       "statement": "Documentation is updated in the same PR as the change it describes; a behavior change leaving stale docs is incomplete and must not merge.",
-      "rationale_summary": "Documentation updated \"later\" is documentation updated never \u2014 the context evaporates the moment the PR merges and the author moves on.",
+      "rationale_summary": "Documentation updated \"later\" is documentation updated never — the context evaporates the moment the PR merges and the author moves on.",
       "file": "policies/domain-6-review-documentation/POL-6.5.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -704,8 +704,8 @@
         "security"
       ],
       "enforcement": "review",
-      "statement": "AI-generated code meets every standard in this policy framework with no relaxation; review verifies, never assumes \u2014 plausibility is not correctness.",
-      "rationale_summary": "AI output is optimized to look right \u2014 that is precisely what makes it dangerous to review casually.",
+      "statement": "AI-generated code meets every standard in this policy framework with no relaxation; review verifies, never assumes — plausibility is not correctness.",
+      "rationale_summary": "AI output is optimized to look right — that is precisely what makes it dangerous to review casually.",
       "file": "policies/domain-7-ai-governance/POL-7.4.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -723,7 +723,7 @@
         "security"
       ],
       "enforcement": "role",
-      "statement": "On ambiguous requirements, lasting architectural choices, or unresolved security questions, agents stop and ask \u2014 guessing is prohibited even when the guess is correct.",
+      "statement": "On ambiguous requirements, lasting architectural choices, or unresolved security questions, agents stop and ask — guessing is prohibited even when the guess is correct.",
       "rationale_summary": "Agents fail differently from humans: a human carrying an assumption mentions it at standup; an agent compiles it into the system, invisibly and at scale.",
       "file": "policies/domain-7-ai-governance/POL-7.5.md",
       "policy_changes": [
@@ -742,8 +742,8 @@
         "architect"
       ],
       "enforcement": "review",
-      "statement": "Projects track duplication, churn, and moved-vs-copied ratios per release; sustained regression is ticketed, actionable technical debt \u2014 and metrics are never individual performance measures.",
-      "rationale_summary": "AI generation makes duplicating code cheaper than abstracting it, and the industry-scale result is measured: across 211M changed lines (2020\u20132024), copy-pasted code rose from 8.3% to 12.3% of changes while moved/refactored code collapsed from 25% to under 10% \u2014 copy/paste exceeded refactoring for the first time on record (GitClear 2025).",
+      "statement": "Projects track duplication, churn, and moved-vs-copied ratios per release; sustained regression is ticketed, actionable technical debt — and metrics are never individual performance measures.",
+      "rationale_summary": "AI generation makes duplicating code cheaper than abstracting it, and the industry-scale result is measured: across 211M changed lines (2020–2024), copy-pasted code rose from 8.3% to 12.3% of changes while moved/refactored code collapsed from 25% to under 10% — copy/paste exceeded refactoring for the first time on record (GitClear 2025).",
       "file": "policies/domain-7-ai-governance/POL-7.6.md",
       "policy_changes": [
         "AMD-2026-005",
@@ -779,7 +779,7 @@
       ],
       "enforcement": "review",
       "statement": "Every implemented business rule cites its documented source at the implementation site and in its covering test.",
-      "rationale_summary": "Uncited domain logic becomes archaeology: five years later, nobody knows whether if (days > 90) writeOff() is a regulation, a client preference, or a bug that shipped \u2014 so nobody dares change it, and nobody can verify it's still correct.",
+      "rationale_summary": "Uncited domain logic becomes archaeology: five years later, nobody knows whether if (days > 90) writeOff() is a regulation, a client preference, or a bug that shipped — so nobody dares change it, and nobody can verify it's still correct.",
       "file": "policies/domain-8-requirements-domain/POL-8.2.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -797,7 +797,7 @@
       ],
       "enforcement": "review",
       "statement": "Regulated projects maintain a compliance map from each requirement to the code and controls satisfying it, updated in the same PR as changes to mapped paths.",
-      "rationale_summary": "Compliance that lives in engineers' heads fails exactly when tested \u2014 at audit time and at incident time, both of which demand evidence, not assurance.",
+      "rationale_summary": "Compliance that lives in engineers' heads fails exactly when tested — at audit time and at incident time, both of which demand evidence, not assurance.",
       "file": "policies/domain-8-requirements-domain/POL-8.3.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -815,7 +815,7 @@
       ],
       "enforcement": "role",
       "statement": "Changes outside agreed scope require explicit Product Owner sign-off before implementation; adjacent improvements are ticketed, not smuggled.",
-      "rationale_summary": "Scope creep is invisible until it isn't: each \"small extra\" seems free, but it widens the review surface (raising the odds defects hide in the unrequested parts), invalidates estimates, and ships behavior no stakeholder agreed to \u2014 which in client work can mean contractual exposure.",
+      "rationale_summary": "Scope creep is invisible until it isn't: each \"small extra\" seems free, but it widens the review surface (raising the odds defects hide in the unrequested parts), invalidates estimates, and ships behavior no stakeholder agreed to — which in client work can mean contractual exposure.",
       "file": "policies/domain-8-requirements-domain/POL-8.4.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -869,7 +869,7 @@
       ],
       "enforcement": "role",
       "statement": "Changes with material cost impact include a PR cost estimate and FinOps review; all cloud resources carry attribution tags; cost never overrides security.",
-      "rationale_summary": "Cloud spend is the rare cost that engineers commit in code and finance discovers on an invoice \u2014 a single misjudged instance class or unbounded log retention compounds silently at 730 hours a month.",
+      "rationale_summary": "Cloud spend is the rare cost that engineers commit in code and finance discovers on an invoice — a single misjudged instance class or unbounded log retention compounds silently at 730 hours a month.",
       "file": "policies/domain-9-operations-cost/POL-9.3.md",
       "policy_changes": [
         "AMD-2026-001",
@@ -924,8 +924,8 @@
         "product-owner"
       ],
       "enforcement": "review",
-      "statement": "Exhausting the four-week error budget halts feature releases \u2014 only P0 and security fixes ship \u2014 and any incident consuming over 20% of the budget mandates a postmortem with a P0 root-cause action item.",
-      "rationale_summary": "The error budget converts the reliability-versus-velocity argument from a per-incident negotiation into a pre-agreed contract \u2014 exactly the move this policy framework makes for quality gates (POL-6.2).",
+      "statement": "Exhausting the four-week error budget halts feature releases — only P0 and security fixes ship — and any incident consuming over 20% of the budget mandates a postmortem with a P0 root-cause action item.",
+      "rationale_summary": "The error budget converts the reliability-versus-velocity argument from a per-incident negotiation into a pre-agreed contract — exactly the move this policy framework makes for quality gates (POL-6.2).",
       "file": "policies/domain-9-operations-cost/POL-9.6.md",
       "policy_changes": [
         "AMD-2026-009",
@@ -943,7 +943,7 @@
       ],
       "enforcement": "review",
       "statement": "Rollback, failover, restore, and degraded modes are exercised through quarterly failure-injection or game days; an untested recovery procedure is assumed broken.",
-      "rationale_summary": "A rollback document that has never run is documentation of hope: backups that were never restored, failovers that were never failed, degraded modes that were never degraded \u2014 each is discovered broken at the only moment it matters.",
+      "rationale_summary": "A rollback document that has never run is documentation of hope: backups that were never restored, failovers that were never failed, degraded modes that were never degraded — each is discovered broken at the only moment it matters.",
       "file": "policies/domain-9-operations-cost/POL-9.7.md",
       "policy_changes": [
         "AMD-2026-009",
@@ -962,7 +962,7 @@
       ],
       "enforcement": "role",
       "statement": "Substantial agent work proceeds from a reviewed written spec or plan that names the policies bearing on the work; agents do not begin substantial implementation without one.",
-      "rationale_summary": "Agents that jump straight to code solve the wrong problem confidently \u2014 at generation speed.",
+      "rationale_summary": "Agents that jump straight to code solve the wrong problem confidently — at generation speed.",
       "file": "policies/domain-10-agentic-development/POL-10.1.md",
       "policy_changes": [
         "AMD-2026-002",
@@ -980,8 +980,8 @@
         "software-engineer"
       ],
       "enforcement": "role",
-      "statement": "Every agent task defines a runnable check before implementation; the agent iterates until it passes and presents the evidence \u2014 completion claims without evidence are presumed unverified.",
-      "rationale_summary": "An agent without a runnable check stops when the work *looks* done \u2014 and plausible-looking is exactly what generated output is optimized for (POL-7.4).",
+      "statement": "Every agent task defines a runnable check before implementation; the agent iterates until it passes and presents the evidence — completion claims without evidence are presumed unverified.",
+      "rationale_summary": "An agent without a runnable check stops when the work *looks* done — and plausible-looking is exactly what generated output is optimized for (POL-7.4).",
       "file": "policies/domain-10-agentic-development/POL-10.2.md",
       "policy_changes": [
         "AMD-2026-002",
@@ -1000,7 +1000,7 @@
       ],
       "enforcement": "review",
       "statement": "Autonomous agent runs require BOTH filesystem and network isolation plus an explicit tool allowlist; agents never carry credentials beyond the task's needs, with prompt injection as the default threat model.",
-      "rationale_summary": "A coding agent is a code-execution surface whose instructions can arrive from anything it reads \u2014 issues, web pages, dependency READMEs.",
+      "rationale_summary": "A coding agent is a code-execution surface whose instructions can arrive from anything it reads — issues, web pages, dependency READMEs.",
       "file": "policies/domain-10-agentic-development/POL-10.3.md",
       "policy_changes": [
         "AMD-2026-002",
@@ -1018,8 +1018,8 @@
         "quality"
       ],
       "enforcement": "review",
-      "statement": "Steering files are code \u2014 version-controlled, PR-reviewed, concise, and pruned; always-rules become hooks or gates, not prose; projects ship both CLAUDE.md and AGENTS.md.",
-      "rationale_summary": "Steering files are the policy framework's delivery mechanism into every agent session \u2014 and they fail by accretion: Anthropic's verified guidance warns \"bloated CLAUDE.md files cause Claude to ignore your actual instructions,\" and prescribes treating the file \"like code: review it when things go wrong, prune it regularly, and test changes by observing whether the agent's behavior actually shifts.\" The hooks-over-prose rule exists because steering text is advisory by nature \u2014 a rule that must never be violated belongs in a mechanism that cannot be ignored (POL-6.2's logic applied to agents).",
+      "statement": "Steering files are code — version-controlled, PR-reviewed, concise, and pruned; always-rules become hooks or gates, not prose; projects ship both CLAUDE.md and AGENTS.md.",
+      "rationale_summary": "Steering files are the policy framework's delivery mechanism into every agent session — and they fail by accretion: Anthropic's verified guidance warns \"bloated CLAUDE.md files cause Claude to ignore your actual instructions,\" and prescribes treating the file \"like code: review it when things go wrong, prune it regularly, and test changes by observing whether the agent's behavior actually shifts.\" The hooks-over-prose rule exists because steering text is advisory by nature — a rule that must never be violated belongs in a mechanism that cannot be ignored (POL-6.2's logic applied to agents).",
       "file": "policies/domain-10-agentic-development/POL-10.4.md",
       "policy_changes": [
         "AMD-2026-002",
@@ -1037,7 +1037,7 @@
       ],
       "enforcement": "role",
       "statement": "Agent work is reviewed by a context that did not produce it; the implementing context never grades its own work and never deletes or weakens a failing check to reach green.",
-      "rationale_summary": "A context that produced a change carries the reasoning that produced its bugs: Anthropic's verified guidance \u2014 \"a fresh context improves code review since Claude won't be biased toward code it just wrote\" \u2014 is the agent-era restatement of why authors don't approve their own PRs (POL-6.1).",
+      "rationale_summary": "A context that produced a change carries the reasoning that produced its bugs: Anthropic's verified guidance — \"a fresh context improves code review since Claude won't be biased toward code it just wrote\" — is the agent-era restatement of why authors don't approve their own PRs (POL-6.1).",
       "file": "policies/domain-10-agentic-development/POL-10.5.md",
       "policy_changes": [
         "AMD-2026-002",
@@ -1056,11 +1056,154 @@
       ],
       "enforcement": "role",
       "statement": "Nontrivial work proceeds under a declared workflow whose stages, roles, and gates govern agents and humans alike; deviations on non-hard stages are permitted but recorded, and hard stages are never overridable.",
-      "rationale_summary": "Process that lives in memory fails exactly like undocumented architecture (POL-1.4) and unrecorded policy changes: invisibly, then expensively \u2014 security review happens when someone remembers, and \"did QA see this?\" is answered by recollection.",
+      "rationale_summary": "Process that lives in memory fails exactly like undocumented architecture (POL-1.4) and unrecorded policy changes: invisibly, then expensively — security review happens when someone remembers, and \"did QA see this?\" is answered by recollection.",
       "file": "policies/domain-10-agentic-development/POL-10.6.md",
       "policy_changes": [
         "AMD-2026-010",
         "AMD-2026-012"
+      ]
+    },
+    {
+      "id": "POL-11.1",
+      "title": "Data Contracts",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "data-engineer",
+        "industry-sme"
+      ],
+      "enforcement": "review",
+      "statement": "Every dataset, table, or topic exposed to another team is published under a versioned data contract — schema, field semantics, update cadence/SLA, and a named owner — agreed with its consumers before the first row ships; a pipeline validates its own output against its contract before a run is considered successful.",
+      "rationale_summary": "The single most common data-pipeline incident is a healthy-looking job producing data that quietly stopped meaning what a downstream consumer assumed — a data contract makes that agreement explicit, versioned, and checkable.",
+      "file": "policies/domain-11-data-engineering/POL-11.1.md",
+      "policy_changes": [
+        "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-11.2",
+      "title": "Idempotency and Replayability",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "data-engineer"
+      ],
+      "enforcement": "automated",
+      "statement": "Every pipeline or job is idempotent and safely replayable: running it again for the same input window produces the same output state, never duplicate or corrupted records.",
+      "rationale_summary": "Pipelines fail partway through more often than any other production code because they depend on external systems; a job that only appends instead of upserting turns every retry or backfill into a data-corruption event.",
+      "file": "policies/domain-11-data-engineering/POL-11.2.md",
+      "policy_changes": [
+        "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-11.3",
+      "title": "Data Quality Gates",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "data-engineer",
+        "quality"
+      ],
+      "enforcement": "automated",
+      "statement": "Automated data-quality checks — schema conformance, null/range constraints, freshness, and volume/row-count sanity — run on every pipeline execution and block that run’s output from reaching downstream consumers when a check fails, with no override path.",
+      "rationale_summary": "Bad data is worse than no data: it fails quietly, confidently wrong, and is usually discovered only after being joined and built upon elsewhere — POL-6.2’s no-override-path logic applies identically to data gates.",
+      "file": "policies/domain-11-data-engineering/POL-11.3.md",
+      "policy_changes": [
+        "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-11.4",
+      "title": "Lineage and Observability",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "data-engineer",
+        "devops"
+      ],
+      "enforcement": "automated",
+      "statement": "Every dataset’s lineage from source to consumption is tracked and queryable; every pipeline run emits structured metrics and logs sufficient to answer “what changed, and why” without manually reading job code.",
+      "rationale_summary": "An unobserved pipeline turns every data incident into a multi-day archaeology project; lineage is the data equivalent of a stack trace, and the precondition for honoring POL-11.7’s deletion requests.",
+      "file": "policies/domain-11-data-engineering/POL-11.4.md",
+      "policy_changes": [
+        "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-11.5",
+      "title": "Sensitive Data Classification",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "security",
+        "data-governance"
+      ],
+      "enforcement": "review",
+      "statement": "Every field in every dataset is classified at ingestion — public, internal, confidential, or restricted, with PII/PHI/PCI flagged explicitly — and restricted/PII fields are encrypted, masked in non-production, and access-logged.",
+      "rationale_summary": "POL-5.6 governs protection once data is known to be sensitive; this closes the gap upstream of that, where pipelines routinely copy production data into sandboxes before anyone decided which fields were sensitive.",
+      "file": "policies/domain-11-data-engineering/POL-11.5.md",
+      "policy_changes": [
+        "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-11.6",
+      "title": "Schema Evolution",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "data-engineer",
+        "architect"
+      ],
+      "enforcement": "review",
+      "statement": "Schema changes to a published dataset are additive and backward-compatible by default; a breaking change follows expand-migrate-contract with a documented consumer notice period before the old shape is removed.",
+      "rationale_summary": "The same expand-migrate-contract discipline POL-9.2 requires for destructive database migrations, applied to schemas shared across teams with no coordination mechanism forcing consumers to notice a break.",
+      "file": "policies/domain-11-data-engineering/POL-11.6.md",
+      "policy_changes": [
+        "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-11.7",
+      "title": "Retention and Right-to-Delete",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "data-governance",
+        "security"
+      ],
+      "enforcement": "review",
+      "statement": "Every dataset has a documented retention schedule; a deletion or anonymization request is honored across every derived and downstream copy reachable via the dataset’s lineage, within the applicable regulatory window.",
+      "rationale_summary": "Deleting only the source row while backups, extracts, and feature stores retain it is the appearance of compliance, not compliance — verifiable completion requires the lineage graph POL-11.4 already tracks.",
+      "file": "policies/domain-11-data-engineering/POL-11.7.md",
+      "policy_changes": [
+        "AMD-2026-013"
+      ]
+    },
+    {
+      "id": "POL-11.8",
+      "title": "Cost-Aware Pipeline Design",
+      "policy_domain": 11,
+      "status": "ACTIVE",
+      "version": "1.0",
+      "owner_roles": [
+        "data-engineer",
+        "finops"
+      ],
+      "enforcement": "review",
+      "statement": "Pipelines are designed for cost from the start — partitioned/clustered storage, incremental processing by default, a stated compute budget — and a change materially altering that cost profile is reviewed per POL-9.3 before it ships.",
+      "rationale_summary": "A missing partition filter can scan a table’s entire history and look identical in code review to a correct, cheap query; the cost only appears on an invoice weeks later with no obvious owner.",
+      "file": "policies/domain-11-data-engineering/POL-11.8.md",
+      "policy_changes": [
+        "AMD-2026-013"
       ]
     }
   ]

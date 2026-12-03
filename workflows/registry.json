@@ -61,6 +61,24 @@
       "trigger": "A policy needs to be created, modified, or repealed - any change to the policy framework's policies",
       "chain": "policy-clerk(proposal*) -> role-council(review*) -> HUMAN(decision*) -> policy-clerk(enactment*) -> devops(propagation)",
       "file": "workflows/WF-POLICY-CHANGE.md"
+    },
+    {
+      "id": "WF-DATA-PIPELINE",
+      "title": "New or Changed Data Pipeline",
+      "version": "1.0",
+      "status": "ACTIVE",
+      "trigger": "A new data pipeline/ETL job, or a material change to one: new dataset published, new source, new transformation logic, or a schema change",
+      "chain": "data-engineer(contract-definition*) -> architect(design) -> quality(quality-definition*) -> data-engineer(implement*) -> quality(code-review*+human) -> security(security-review*) -> devops(release-readiness*)",
+      "file": "workflows/WF-DATA-PIPELINE.md"
+    },
+    {
+      "id": "WF-DATA-INCIDENT",
+      "title": "Data Quality Incident",
+      "version": "1.0",
+      "status": "ACTIVE",
+      "trigger": "Bad, missing, or duplicated data reached a downstream consumer - confirmed or suspected",
+      "chain": "data-engineer(triage*) -> data-engineer(contain*) -> data-engineer(root-cause) -> data-engineer(remediate*) -> data-governance(consumer-notification*+human) -> quality(postmortem)",
+      "file": "workflows/WF-DATA-INCIDENT.md"
     }
   ],
   "legend": {

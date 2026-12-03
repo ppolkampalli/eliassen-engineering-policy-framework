@@ -160,4 +160,38 @@ export const roleProfiles: RoleProfile[] = [
     ownedPolicies: ['POL-9.3', 'POL-9.4'],
     invocation: '“FinOps role: what does this enrichment API cost at our volume?”',
   },
+  {
+    id: 'data-engineer',
+    name: 'Data Engineer',
+    tagline: 'The pipeline that never lies about what it loaded.',
+    pitch:
+      'Every dashboard, model, and report is downstream of some pipeline — and pipelines fail in ways application code rarely does: partial reruns, silent schema drift, a backfill that quietly doubles a week of records. The Data Engineer role owns making pipelines idempotent, contract-bound, and self-checking, so "the data looks wrong" stops being a two-day investigation and starts being a five-minute lineage query.',
+    authority: 'DECIDE',
+    authorityDetail:
+      'Decides pipeline design within Domain 11\'s policies. Cannot waive a data-quality gate, classify sensitive fields alone, or ship a breaking schema change without a notice period.',
+    summonWhen: [
+      'Building or changing a pipeline, ETL/ELT job, or orchestration DAG',
+      'Publishing a new dataset another team will consume',
+      'A backfill, replay, or schema change is on the table',
+    ],
+    ownedPolicies: ['POL-11.1', 'POL-11.2', 'POL-11.3', 'POL-11.4', 'POL-11.6', 'POL-11.8'],
+    invocation: '“Act as the Data Engineer role — is this pipeline safe to rerun?”',
+  },
+  {
+    id: 'data-governance',
+    name: 'Data Governance',
+    tagline: 'Deletion means deleted — everywhere, not just the source table.',
+    pitch:
+      '"We honored the deletion request" and "we deleted the row in the source table" are different claims, and only the second one is usually true without this role. Data Governance makes classification and retention a fact traceable through every downstream copy a pipeline ever created — the difference between passing an audit and discovering mid-audit what you don\'t actually know.',
+    authority: 'BLOCK',
+    authorityDetail:
+      'Blocks unclassified or unmasked sensitive fields from leaving production, and blocks closing a deletion request before every downstream copy confirms completion.',
+    summonWhen: [
+      'A dataset with PII/PHI/PCI fields moves to a new environment',
+      'A right-to-delete or anonymization request arrives',
+      'A regulated data path needs its compliance mapping checked',
+    ],
+    ownedPolicies: ['POL-11.5', 'POL-11.7'],
+    invocation: '“Data Governance role: has this deletion request actually reached every downstream copy?”',
+  },
 ];

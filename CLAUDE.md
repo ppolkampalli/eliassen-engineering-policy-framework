@@ -4,7 +4,7 @@ This project is governed by the **Eliassen Group Engineering Policy Framework v2
 Policies are citable by ID. Full registry: `policies/REGISTRY.md` or read `policies/registry.json`.
 Look up any policy: `./scripts/policy-lookup.sh POL-X.Y`.
 
-## The Ten Policy Domains (most-invoked policies)
+## The Eleven Policy Domains (most-invoked policies)
 
 1. **Foundational Principles** — readable code (POL-1.1), quality built-in (POL-1.2), consistency (POL-1.3), intentional architecture (POL-1.4), security is everyone's (POL-1.5)
 2. **Code Standards** — naming (POL-2.1), Prettier (POL-2.2), no `any` (POL-2.3), explicit return types (POL-2.4), import order (POL-2.5), single-purpose functions w/ CC≤5/~40-LOC advisory (POL-2.6)
@@ -16,6 +16,7 @@ Look up any policy: `./scripts/policy-lookup.sh POL-X.Y`.
 8. **Requirements & Domain** — acceptance criteria first (POL-8.1), cited business rules (POL-8.2), regulatory mapping (POL-8.3), scope discipline (POL-8.4)
 9. **Operations & Cost** — infrastructure as code (POL-9.1), reversible deploys (POL-9.2), cost review (POL-9.3), license compliance (POL-9.4), SLOs (POL-9.5), error budgets (POL-9.6), failure testing (POL-9.7)
 10. **Agentic Development** — spec-driven agent work (POL-10.1), verifiable completion (POL-10.2), sandboxing + permissions (POL-10.3), governed steering files (POL-10.4), fresh-context review (POL-10.5), defined workflows (POL-10.6)
+11. **Data Engineering & Pipelines** — data contracts (POL-11.1), idempotency & replayability (POL-11.2), data quality gates (POL-11.3), lineage & observability (POL-11.4), sensitive data classification (POL-11.5), schema evolution (POL-11.6), retention & right-to-delete (POL-11.7), cost-aware pipeline design (POL-11.8)
 
 ## Hard Rules (non-negotiable)
 
@@ -32,7 +33,8 @@ Look up any policy: `./scripts/policy-lookup.sh POL-X.Y`.
 Assume the matching role for the work at hand (the `role-*` skills):
 security work → Security role; design/refactors → Architect; tests/review → Quality;
 requirements/scope → Product Owner; infra/deploys → DevOps; cost/licenses → FinOps;
-domain rules → Industry SME; implementation (default) → Software Engineer.
+domain rules → Industry SME; implementation (default) → Software Engineer;
+data pipeline/ETL work → Data Engineer; data classification/retention/right-to-delete → Data Governance.
 
 - **Cite policies in all decisions** — full DECISION/CITATION/RATIONALE/ROLE block for
   significant decisions, inline `(per [POL-X.Y vN])` for minor corrections.
@@ -43,7 +45,8 @@ domain rules → Industry SME; implementation (default) → Software Engineer.
 ## Workflows (POL-10.6)
 
 Nontrivial work follows a declared workflow from `workflows/`
-(WF-FEATURE, WF-RESEARCH, WF-BUG, WF-SECBUG, WF-REFACTOR, WF-POLICY-CHANGE) — use the
+(WF-FEATURE, WF-RESEARCH, WF-BUG, WF-SECBUG, WF-REFACTOR, WF-POLICY-CHANGE,
+WF-DATA-PIPELINE, WF-DATA-INCIDENT) — use the
 workflow-orchestrator skill. Deviations on non-hard stages are allowed when asked,
 but every deviation is recorded on the work item; hard stages (marked `*`) and
 WF-POLICY-CHANGE's sequence are never overridable. Project-local `workflows/` files

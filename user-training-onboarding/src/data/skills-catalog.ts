@@ -121,6 +121,30 @@ export const skillCatalog: CatalogSkill[] = [
       '“As FinOps — is this dependency’s license safe to adopt?”',
     ],
   },
+  {
+    command: 'role-data-engineer',
+    displayName: 'Data Engineer',
+    category: 'Role',
+    summary: 'Owns Domain 11 pipeline policies (POL-11.1/11.2/11.3/11.4/11.6/11.8); the Software Engineer role’s counterpart for pipelines instead of application code.',
+    whenToUse:
+      'Building or changing a data pipeline, ETL/ELT job, orchestration DAG, or publishing a new dataset for another team to consume.',
+    examples: [
+      '“Act as the Data Engineer role — is this pipeline safe to rerun?”',
+      '“Data Engineer role: does this dataset have a contract yet?”',
+    ],
+  },
+  {
+    command: 'role-data-governance',
+    displayName: 'Data Governance',
+    category: 'Role',
+    summary: 'Owns POL-11.5/11.7; BLOCKS unclassified sensitive fields leaving production and deletion requests closed without full downstream confirmation.',
+    whenToUse:
+      'Data classification, retention schedules, right-to-delete/anonymization requests, or regulated data-handling questions.',
+    examples: [
+      '“Data Governance role: has this deletion reached every downstream copy?”',
+      '“As Data Governance — is this field classified before it goes to the sandbox?”',
+    ],
+  },
   // ── Orchestration ─────────────────────────────────────────────────────────
   {
     command: 'workflow-orchestrator',

@@ -144,7 +144,7 @@ CI enforces this: a policy file changed without a policy change record fails the
 
 ./scripts/install.sh /path/to/your-project
 
-This installs everything: CLAUDE.md and AGENTS.md (agent steering), the ESLint/Prettier/tsconfig/Jest configs, the pre-commit hook, CI workflows, the PR template, all skills including the eight roles, and the policy registry into docs/policy framework/ — so your project can cite policies offline.
+This installs everything: CLAUDE.md and AGENTS.md (agent steering), the ESLint/Prettier/tsconfig/Jest configs, the pre-commit hook, CI workflows, the PR template, all skills including the ten roles, and the policy registry into docs/policy framework/ — so your project can cite policies offline.
 
 Then add the devDependencies and package.json scripts the installer prints, run npm run prepare to activate the hook, and verify with ./scripts/validate.sh — it runs ~25 checks and must say PASS.`,
         policyRefs: ['POL-1.3', 'POL-10.4'],
@@ -190,7 +190,7 @@ Every call across a network boundary gets timeouts, bounded retries with jitter,
 
 AGENTS.md needs nothing extra: Cursor reads it natively at your project root (and in subdirectories), so every build/test command, naming rule, and Policy Domain 10 agentic rule in it already applies the moment install.sh runs — regardless of which --ide flag you pass.
 
-The one real gap is the 17 skills (8 roles, workflow-orchestrator, and the enforcement skills), which are built on Claude Code's own skill format. Installing with --ide cursor converts each one into Cursor's own mechanisms instead of copying .claude/skills/:
+The one real gap is the 19 skills (10 roles, workflow-orchestrator, and the enforcement skills), which are built on Claude Code's own skill format. Installing with --ide cursor converts each one into Cursor's own mechanisms instead of copying .claude/skills/:
 
 - .cursor/rules/*.mdc — auto-attaches by description, the same way a Claude skill auto-activates
 - .cursor/commands/*.md — explicit /role-security, /workflow-orchestrator, etc.
@@ -288,7 +288,7 @@ And test recovery before you need it: rollback, failover, and restore are exerci
         prompt: 'A teammate uses Cursor instead of Claude Code. Does the policy framework apply to them?',
         options: [
           'No — the roles and workflows are Claude Code-only',
-          'Yes — AGENTS.md already works natively in Cursor, and --ide cursor converts the 17 skills into .cursor/rules and .cursor/commands from the same source files',
+          'Yes — AGENTS.md already works natively in Cursor, and --ide cursor converts the 19 skills into .cursor/rules and .cursor/commands from the same source files',
           'Only the policy registry, not the roles or workflows',
           'Only if they manually rewrite each skill for Cursor',
         ],
@@ -307,7 +307,7 @@ And test recovery before you need it: rollback, failover, and restore are exerci
       {
         id: 'rewrite-phased-rollout',
         title: 'The 12-week phased rollout — never big-bang',
-        body: `An existing codebase cannot adopt 57 policies overnight, and trying breeds bypass pressure — the exact culture the policy framework exists to prevent. The rollout guide phases adoption over 12 weeks:
+        body: `An existing codebase cannot adopt 65 policies overnight, and trying breeds bypass pressure — the exact culture the policy framework exists to prevent. The rollout guide phases adoption over 12 weeks:
 
 - Weeks 1–3 Foundation: install tooling, gates ADVISORY (visible, not blocking), fix the noisy violations (one prettier --write commit), ticket the type debt
 - Weeks 4–6 Quality mechanics: coverage baseline, TDD sessions, review checklist — then gates become REQUIRED
@@ -714,6 +714,134 @@ That last command is worth running even if you skip everything else — it's the
         explanation:
           'POL-10.2 rejects "should work" as a standard of evidence. A number anyone can reproduce by running the same command is evidence; an unverified claim is not.',
         policyRef: 'POL-10.2',
+      },
+    ],
+  },
+  {
+    id: 'data-engineering',
+    title: 'Data Engineering: Governing Pipelines, Not Just Code',
+    summary:
+      'Domain 11 for data pipeline teams: contracts, idempotency, quality gates, lineage, classification, and the two new roles and workflows that enforce them.',
+    lessons: [
+      {
+        id: 'data-eng-why-domain-11',
+        title: 'Why data pipelines needed their own domain',
+        body: `Domains 1–10 cover application engineering well, but a pipeline fails in ways application code mostly doesn’t: a schema rename breaks three downstream dashboards with no compiler to catch it, a backfill duplicates a week of records because nobody checked it was safe to rerun, and a deletion request clears the source table while four downstream copies keep the data forever.
+
+Domain 11 — Data Engineering & Pipelines — adds eight policies (POL-11.1–11.8) plus two roles (Data Engineer, Data Governance) and two workflows (WF-DATA-PIPELINE, WF-DATA-INCIDENT), following the exact precedent that created Domain 10 (Agentic Development): a real, distinct discipline gets its own numbered domain instead of policies bolted onto existing ones.
+
+Nothing about the existing ten domains changed to make room for this — it’s purely additive.`,
+        policyRefs: ['POL-11.1', 'POL-11.2'],
+      },
+      {
+        id: 'data-eng-contracts-and-quality',
+        title: 'Contracts and quality gates: catching drift before a human does',
+        body: `A data contract (POL-11.1) is the data equivalent of a function signature: schema, field semantics, update cadence, and an owner — agreed with consumers before the first row ships. Without one, a "cleanup" rename can zero out three dashboards before anyone notices, because nothing was there to violate.
+
+Data quality gates (POL-11.3) are POL-6.2’s inviolable-gate logic applied to data: automated schema, null/range, freshness, and volume checks run on every pipeline execution and block publication on failure — no override path, for the same reason a code-quality gate has none. Bad data is worse than no data because it fails quietly, confidently wrong, often for weeks before a human notices an impossible number.`,
+        policyRefs: ['POL-11.1', 'POL-11.3'],
+      },
+      {
+        id: 'data-eng-idempotency',
+        title: 'Idempotency: making backfills boring',
+        body: `Pipelines fail partway through more than almost any other production code, because they depend on external systems application code mostly doesn’t touch mid-request. POL-11.2 requires every pipeline to be safely rerunnable for the same input window — upsert by a stable key, not blind append — so a retry, a late-arriving correction, or a deliberate backfill never duplicates or corrupts output.
+
+"We can’t rerun that job" is treated as a defect in the job, never as a fact about the data to work around. The enforcement mechanism is concrete: a rerun-equivalence test runs the pipeline twice over the same window and asserts identical output state — the data-domain version of a regression test.`,
+        policyRefs: ['POL-11.2'],
+      },
+      {
+        id: 'data-eng-lineage-classification',
+        title: 'Lineage and classification: answering "where did this come from" and "is this safe to copy"',
+        body: `Lineage (POL-11.4) tracks every dataset’s chain of sources and transformations back to its origin, with every pipeline run emitting metrics explaining what changed. It’s the data equivalent of a stack trace — and the precondition for honoring a deletion request, because "every downstream copy" is only enumerable if lineage says what the downstream copies are.
+
+Classification (POL-11.5) is upstream of POL-5.6’s encryption standard: every field is tagged public/internal/confidential/restricted, with PII/PHI/PCI flagged, at ingestion — so a copy into an analytics sandbox automatically masks what needs masking instead of relying on someone remembering to check.`,
+        policyRefs: ['POL-11.4', 'POL-11.5'],
+        workflowRefs: ['WF-DATA-INCIDENT'],
+      },
+      {
+        id: 'data-eng-schema-evolution-retention',
+        title: 'Schema evolution and the right to be deleted',
+        body: `Schema changes (POL-11.6) are additive by default; a breaking change — rename, type change, removal — follows expand-migrate-contract with a documented consumer notice period, the exact three-phase shape POL-9.2 already requires for destructive database migrations, applied to a schema shared across teams instead of a single service’s own database.
+
+Retention and right-to-delete (POL-11.7) closes the loop lineage opened: a deletion request is honored across every derived and downstream copy, not just the source table — and the request is closed only once every copy confirms completion. "We deleted the row" and "we honored the deletion request" are different claims; only lineage makes the second one verifiable.`,
+        policyRefs: ['POL-11.6', 'POL-11.7'],
+      },
+      {
+        id: 'data-eng-workflows-and-cost',
+        title: 'WF-DATA-PIPELINE, WF-DATA-INCIDENT, and cost-aware design',
+        body: `New or changed pipelines declare WF-DATA-PIPELINE — the data-team’s WF-FEATURE: contract definition, design, quality-definition, implementation, fresh-context code review, a security review that is always hard (every dataset has a classification surface), and release readiness where the backfill plan doubles as the rollback plan.
+
+Bad data already in production declares WF-DATA-INCIDENT — the data-team’s WF-SECBUG: suspicion is enough to open it, blast radius comes from the lineage graph, containment comes before root-cause, and Data Governance confirms every downstream consumer was actually notified before the incident closes.
+
+Cost-aware pipeline design (POL-11.8) routes through the same POL-9.3 cost-review gate as any other cost-material change: a missing partition filter can scan a table’s entire history and look identical in code review to a cheap, correct query — the cost only shows up on an invoice, weeks later, with no obvious owner.`,
+        policyRefs: ['POL-11.8'],
+        workflowRefs: ['WF-DATA-PIPELINE', 'WF-DATA-INCIDENT'],
+      },
+    ],
+    quiz: [
+      {
+        id: 'data-eng-q1',
+        prompt: 'A pipeline renames a field because the old name was "confusing." Three dashboards break overnight. What policy was missing?',
+        options: [
+          'POL-3.2 (Coverage Floors)',
+          'POL-11.1 (Data Contracts) — no agreed contract existed for the rename to violate',
+          'POL-9.4 (License Compliance)',
+          'Nothing — this is unavoidable',
+        ],
+        correctIndex: 1,
+        explanation:
+          'POL-11.1: a published dataset’s contract is agreed with consumers before the first row ships; a rename without one has no interface to break against, so nothing catches it until a human notices.',
+        policyRef: 'POL-11.1',
+      },
+      {
+        id: 'data-eng-q2',
+        prompt: 'A backfill job uses `INSERT ... SELECT` instead of an upsert keyed on order_id. What does POL-11.2 say about this?',
+        options: [
+          'It’s fine as long as it’s fast',
+          'The job is not idempotent — any retry or backfill risks duplicating records; it should upsert by a stable key instead',
+          'POL-11.2 only applies to streaming pipelines',
+          'Idempotency is DevOps’s responsibility, not the pipeline’s',
+        ],
+        correctIndex: 1,
+        explanation:
+          'POL-11.2: every pipeline must be safely rerunnable for the same input window without duplicating or corrupting output — a blind append fails this the moment a retry or backfill happens.',
+        policyRef: 'POL-11.2',
+      },
+      {
+        id: 'data-eng-q3',
+        prompt: 'A GDPR deletion request is closed after removing the row from the production `users` table. What does POL-11.7 require before closing it?',
+        options: [
+          'Nothing more — the source table is the only thing that matters',
+          'Confirmation that every derived and downstream copy reachable via the dataset’s lineage has also deleted or anonymized the data',
+          'A manager’s sign-off, regardless of downstream copies',
+          'Waiting 90 days before confirming',
+        ],
+        correctIndex: 1,
+        explanation:
+          'POL-11.7: a deletion request is honored across every derived/downstream copy, not just the source — verifiable only because POL-11.4’s lineage graph can enumerate those copies.',
+        policyRef: 'POL-11.7',
+      },
+      {
+        id: 'data-eng-q4',
+        prompt: 'Bad data ships because no automated check caught it before a dashboard rendered it. Which workflow applies, and how urgently?',
+        options: [
+          'WF-DATA-PIPELINE, scheduled for the next sprint',
+          'WF-DATA-INCIDENT, opened immediately — suspicion of bad data reaching a consumer is enough, same as WF-SECBUG’s suspicion-is-enough rule',
+          'No workflow applies until a stakeholder complains',
+          'WF-REFACTOR, since the pipeline needs restructuring',
+        ],
+        correctIndex: 1,
+        explanation:
+          'WF-DATA-INCIDENT mirrors WF-SECBUG’s urgency: triage and containment start the moment bad data is confirmed or suspected downstream, before root cause is even understood.',
+      },
+      {
+        id: 'data-eng-q5',
+        prompt: 'Which role BLOCKS a deletion request from closing if even one downstream copy hasn’t confirmed completion?',
+        options: ['Data Engineer', 'Data Governance', 'FinOps', 'Product Owner'],
+        correctIndex: 1,
+        explanation:
+          'POL-11.7 is owned by Data Governance (co-owned with Security): the request closes only once every downstream copy named in the lineage graph confirms completion.',
+        policyRef: 'POL-11.7',
       },
     ],
   },
